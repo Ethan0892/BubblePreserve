@@ -1,0 +1,280 @@
+#╔════════════════════════════════════════════════════════════════╗
+#║         BubblePreserve - Item Skin Vault Configuration          ║
+#║                        Version 1.0.0                            ║
+#╚════════════════════════════════════════════════════════════════╝
+#
+# Welcome to BubblePreserve! This configuration file controls all
+# aspects of how your item skin vault system works.
+#
+# 📖 Need help? Check: README.md or EXAMPLES.md
+# 💡 Quick tip: Most settings have explanations - read the comments!
+#
+# ═══════════════════════════════════════════════════════════════
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 🎮 PLUGIN SETTINGS - Basic plugin behavior
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+plugin:
+  # Enable verbose logging to see detailed debug information
+  # Disable this in production (performance: false)
+  debug: false
+  
+  # Check for plugin updates on startup
+  check-updates: true
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 💾 DATABASE SETTINGS - Where items are stored
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Choose where to store player vault data:
+# • SQLite = Local file database (good for: single servers)
+# • MySQL  = Network database (good for: multi-server setups)
+#
+# First time? Use SQLite - it requires NO setup!
+
+# Database Settings
+database:
+  # Database type: SQLite or MySQL
+  # ⚡ Recommended: SQLite (no setup needed!)
+  type: "SQLite"
+  
+  # ┌─ SQLite Configuration (Local Database)
+  # │  File is stored at: plugins/BubblePreserve/bubblepreserve.db
+  # │  No setup needed! Just works out of the box.
+  sqlite:
+    # Database file name (relative to plugins/BubblePreserve/)
+    # Change this if you want a different filename
+    filename: "bubblepreserve.db"
+  
+  # ┌─ MySQL Configuration (Network Database)
+  # │  Use this if you have multiple servers that need to share vaults
+  # │  Make sure MySQL server is running before enabling this
+  mysql:
+    # Server hostname or IP address
+    host: "localhost"
+    # MySQL port (default is 3306)
+    port: 3306
+    # Database name to store vault data
+    database: "bubblepreserve"
+    # MySQL username
+    username: "root"
+    # MySQL password (CHANGE THIS!)
+    password: "password"
+    
+    # ┌─ Connection Pool Settings (Advanced)
+    # │  These control how many connections are kept alive
+    # │  Increase these on busier servers
+    # Maximum number of connections to maintain
+    max-pool-size: 10
+    # Minimum idle connections to keep available
+    min-idle: 5
+    # Wait time for connection (milliseconds)
+    connection-timeout: 30000
+    # Time before idle connection is closed (milliseconds)
+    idle-timeout: 600000
+    # Maximum lifetime of a connection (milliseconds)
+    max-lifetime: 1800000
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 🗂️ VAULT SETTINGS - Customize how vaults work
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Control vault sizes, expansion, and cleanup
+
+# Vault Settings
+vault:
+  # Default vault size for new players (in slots)
+  # Options: 9 (1 row), 27 (3 rows), 54 (6 rows)
+  # Recommendation: Start at 27 for a good balance
+  default-size: 27
+  
+  # Maximum vault size players can expand to
+  # Set lower if you want to limit storage
+  max-size: 54
+  
+  # Minimum vault size
+  # Don't change this unless you know what you're doing!
+  min-size: 9
+  
+  # ┌─ Vault Expansion Settings
+  # │  Allow players to expand their vault by paying a cost
+  # Allow players to expand their vault?
+  expandable: true
+  
+  # Cost per slot to expand (in emeralds or custom currency)
+  # Example: 100 = each slot expansion costs 100 emeralds
+  # Set to 0 to make expansion free
+  expansion-cost-per-slot: 100
+  
+  # ┌─ Automatic Cleanup
+  # │  Delete old items that haven't been accessed
+  cleanup:
+    # Enable automatic cleanup of old items?
+    enabled: true
+    # Delete items older than this many days
+    days-before-cleanup: 30
+    # Run cleanup when server starts?
+    cleanup-on-startup: false
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# ✅ ITEM VALIDATION - Control what can be stored
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Only allow items that match your requirements
+
+# Item Validation Settings
+validation:
+  # 🔒 Strict Mode: Only items with custom model data can be stored
+  # This ensures only Nexo/HMCWraps skins are stored
+  # Set to false to allow any item (not recommended)
+  require-custom-model-data: true
+  
+  # ┌─ Item Type Whitelist (Leave empty to allow all types)
+  # │  If you want ONLY specific items, list them here:
+  # │  Example: ['DIAMOND_SWORD', 'NETHERITE_PICKAXE']
+  # List of ALLOWED item types (empty = allow all)
+  # Only applies if you want to restrict item types
+  allowed-item-types: []
+  
+  # ┌─ Item Type Blacklist
+  # │  Items in this list CANNOT be stored
+  blocked-item-types:
+    - 'AIR'
+    - 'VOID_AIR'
+    - 'CAVE_AIR'
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 🎨 DISPLAY SETTINGS - How the vault looks to players
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Customize the appearance of the vault GUI and effects
+
+# Display Settings
+display:
+  # Title shown at the top of the vault GUI
+  # Color codes: &0-9, &a-f (a=green, b=blue, c=red, etc)
+  # Styles: &l (bold), &o (italic), &n (underline)
+  vault-gui-title: "&6&lItem Skin Vault"
+  
+  # Show custom item names in the vault?
+  # true = displays item's custom name if it has one
+  show-custom-names: true
+  
+  # Show item count in the lore?
+  # true = items show how many are in each slot
+  show-item-count: true
+  
+  # ┌─ Particle Effects
+  # │  Pretty effects when opening vault
+  # Particle effect when vault opens
+  # Options: NONE, PORTAL, ENCHANT, SMOKE, FLAME, etc
+  open-effect: "ENCHANT"
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 💬 NOTIFICATION SETTINGS - Messages sent to players
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Customize all messages and notifications
+
+# Notification Settings
+notifications:
+  # Send messages to players?
+  # Set to false to disable ALL messages
+  enabled: true
+  
+  # Broadcast admin actions to all players?
+  # false = only admin sees the message
+  broadcast-admin-actions: false
+  
+  # Prefix added to every message
+  # This appears before all plugin messages
+  # Color codes: &6 = gold, &b = blue, &f = white, etc
+  prefix: "&6[&bBubblePreserve&6] &r"
+  
+  # ┌─ All player messages
+  # │  Customize what players see when using the vault
+  # │  {item_name} = name of the item
+  # │  {size} = vault size
+  messages:
+    # When player successfully opens vault
+    vault-opened: "&aVault opened successfully!"
+    
+    # When item is stored successfully
+    item-stored: "&aItem &6{item_name}&a stored!"
+    
+    # When item is retrieved
+    item-retrieved: "&aItem &6{item_name}&a retrieved!"
+    
+    # When vault is full (no empty slots)
+    vault-full: "&cVault is full! (Max: {size} slots)"
+    
+    # When player tries to store invalid item
+    invalid-item: "&cCannot store this item. It must have custom model data!"
+    
+    # When player can't afford expansion
+    insufficient-funds: "&cInsufficient funds to expand vault!"
+    
+    # When vault is successfully expanded
+    vault-expanded: "&aVault expanded to &6{size}&a slots!"
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 🔐 PERMISSION SETTINGS - Control access
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Set which permissions are required to use which features
+
+# Permissions Settings
+permissions:
+  # Require permission to use vault?
+  # false = anyone can use vault
+  # true = only those with permission can use
+  require-permission: true
+  
+  # ┌─ Vault Size Permissions
+  # │  Players need the permission to use vaults of that size
+  # │  Example: To use a 54-slot vault, player needs bubblepreserve.vault.size.54
+  size-permissions:
+    27: "bubblepreserve.vault.size.27"
+    54: "bubblepreserve.vault.size.54"
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# ⚡ ADVANCED SETTINGS - Performance & optimization
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# For experienced users who want to tune performance
+
+# Advanced Settings
+advanced:
+  # ┌─ Auto-Save Configuration
+  # │  Automatically save vault data periodically
+  # Enable automatic saving of vault data?
+  auto-save-enabled: true
+  
+  # How often to auto-save (in seconds)
+  # Lower = more frequent saves = more disk I/O
+  # Higher = less frequent saves = potential data loss on crash
+  # Recommended: 300 (5 minutes) for small servers
+  # Recommended: 600 (10 minutes) for large servers
+  auto-save-interval: 300
+  
+  # Maximum number of items per stack
+  # Leave at 64 unless you know what you're doing
+  max-stack-size: 64
+  
+  # Compress NBT data when storing items?
+  # true = smaller database, slightly slower
+  # false = faster, larger database
+  compress-nbt: true
+  
+  # Allow access to vaults of offline players?
+  # true = admins can access anyone's vault anytime
+  # false = only online players can access their vault
+  allow-offline-access: true
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# ✅ CONFIGURATION COMPLETE!
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 
+# Next Steps:
+# 1. Review the settings above (they're well documented!)
+# 2. Change any values that need adjustment
+# 3. Save this file
+# 4. Restart your server
+# 5. Test with: /vaultskin help
+#
+# Need help? Check README.md or EXAMPLES.md
+# Having issues? Check BUILD.md for troubleshooting
+#

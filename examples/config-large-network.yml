@@ -1,0 +1,74 @@
+#╔════════════════════════════════════════════════════════════════╗
+#║   BubblePreserve Configuration - LARGE NETWORK EXAMPLE          ║
+#║              For Multi-Server Networks (100+ Players)           ║
+#╚════════════════════════════════════════════════════════════════╝
+
+plugin:
+  debug: false
+  check-updates: true
+
+# Using MySQL for cross-server storage!
+database:
+  type: "MySQL"
+  mysql:
+    host: "your-mysql-server.com"
+    port: 3306
+    database: "bubblepreserve"
+    username: "bubblepreserve_user"
+    password: "CHANGE_THIS_PASSWORD"
+    max-pool-size: 20
+    min-idle: 10
+    connection-timeout: 30000
+    idle-timeout: 600000
+    max-lifetime: 1800000
+
+vault:
+  default-size: 54
+  max-size: 54
+  min-size: 27
+  expandable: false
+  expansion-cost-per-slot: 1000
+  cleanup:
+    enabled: true
+    days-before-cleanup: 60
+    cleanup-on-startup: false
+
+validation:
+  require-custom-model-data: true
+  allowed-item-types: []
+  blocked-item-types:
+    - 'AIR'
+    - 'VOID_AIR'
+    - 'CAVE_AIR'
+
+display:
+  vault-gui-title: "&5&l✦ Cosmetic Vault ✦"
+  show-custom-names: true
+  show-item-count: true
+  open-effect: "PORTAL"
+
+notifications:
+  enabled: true
+  broadcast-admin-actions: false
+  prefix: "&5[&dVault&5] &r"
+  messages:
+    vault-opened: "&d✦ &aVault opened!"
+    item-stored: "&aStored: &6{item_name}"
+    item-retrieved: "&aRetrieved item!"
+    vault-full: "&cVault at capacity!"
+    invalid-item: "&cNot a valid cosmetic item!"
+    insufficient-funds: "&cInsufficient funds!"
+    vault-expanded: "&aVault expanded!"
+
+permissions:
+  require-permission: true
+  size-permissions:
+    27: "bubblepreserve.vault.size.27"
+    54: "bubblepreserve.vault.size.54"
+
+advanced:
+  auto-save-enabled: true
+  auto-save-interval: 600
+  max-stack-size: 64
+  compress-nbt: true
+  allow-offline-access: true

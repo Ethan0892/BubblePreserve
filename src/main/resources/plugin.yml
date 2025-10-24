@@ -1,0 +1,65 @@
+name: BubblePreserve
+version: ${project.version}
+main: com.bubblecraft.bubblepreserve.BubblePreserve
+description: Store item skins (Nexo+Hmcwraps) on a database vault system
+authors:
+  - BubbleCraft
+website: https://bubblecraft.com
+api-version: "1.21"
+
+commands:
+  vaultskin:
+    description: Main command for BubblePreserve vault system
+    usage: /vaultskin <command>
+    aliases:
+      - vskin
+      - skin-vault
+      - skinstash
+    subcommands:
+      # Admin/Other Commands
+      admin:
+        description: "[ADMIN] View admin options"
+        usage: /vaultskin admin
+        permission: bubblepreserve.vault.admin
+      other:
+        description: "[ADMIN] Manage other player's vaults"
+        usage: /vaultskin other <player>
+        permission: bubblepreserve.vault.other
+      # Default Player Commands
+      open:
+        description: Open your item vault
+        usage: /vaultskin open
+        permission: bubblepreserve.vault.use
+      add:
+        description: Store held item in vault
+        usage: /vaultskin add
+        permission: bubblepreserve.vault.use
+      remove:
+        description: Remove item from vault by slot
+        usage: /vaultskin remove <slot>
+        permission: bubblepreserve.vault.use
+      list:
+        description: List vault contents
+        usage: /vaultskin list
+        permission: bubblepreserve.vault.use
+      info:
+        description: View vault information
+        usage: /vaultskin info
+        permission: bubblepreserve.vault.use
+      help:
+        description: Show help message
+        usage: /vaultskin help
+        permission: bubblepreserve.vault.use
+
+permissions:
+  bubblepreserve.vault.use:
+    description: "[DEFAULT] Allow player to use vault commands (open, add, remove, list, info)"
+    default: true
+    children:
+      - bubblepreserve.vault.use
+  bubblepreserve.vault.admin:
+    description: "[ADMIN] Allow admin operations"
+    default: op
+  bubblepreserve.vault.other:
+    description: "[ADMIN] Allow managing other player's vaults"
+    default: op

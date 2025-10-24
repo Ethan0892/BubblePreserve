@@ -1,0 +1,64 @@
+#╔════════════════════════════════════════════════════════════════╗
+#║     BubblePreserve Configuration - SMALL SERVER EXAMPLE         ║
+#║                    For 1-20 Player Servers                      ║
+#╚════════════════════════════════════════════════════════════════╝
+
+plugin:
+  debug: false
+  check-updates: true
+
+database:
+  type: "SQLite"
+  sqlite:
+    filename: "bubblepreserve.db"
+
+vault:
+  default-size: 27
+  max-size: 54
+  min-size: 9
+  expandable: true
+  expansion-cost-per-slot: 100
+  cleanup:
+    enabled: true
+    days-before-cleanup: 30
+    cleanup-on-startup: false
+
+validation:
+  require-custom-model-data: true
+  allowed-item-types: []
+  blocked-item-types:
+    - 'AIR'
+    - 'VOID_AIR'
+    - 'CAVE_AIR'
+
+display:
+  vault-gui-title: "&6&lItem Skin Vault"
+  show-custom-names: true
+  show-item-count: true
+  open-effect: "ENCHANT"
+
+notifications:
+  enabled: true
+  broadcast-admin-actions: false
+  prefix: "&6[&bBubblePreserve&6] &r"
+  messages:
+    vault-opened: "&aVault opened!"
+    item-stored: "&aItem &6{item_name}&a stored!"
+    item-retrieved: "&aItem retrieved!"
+    vault-full: "&cVault is full!"
+    invalid-item: "&cCannot store this item!"
+    insufficient-funds: "&cNot enough funds!"
+    vault-expanded: "&aVault expanded to &6{size}&a slots!"
+
+permissions:
+  require-permission: true
+  size-permissions:
+    27: "bubblepreserve.vault.size.27"
+    54: "bubblepreserve.vault.size.54"
+
+advanced:
+  auto-save-enabled: true
+  auto-save-interval: 300
+  max-stack-size: 64
+  compress-nbt: true
+  allow-offline-access: true
